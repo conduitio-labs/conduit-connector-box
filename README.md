@@ -82,6 +82,7 @@ pipelines:
     connectors:
       - id: example
         plugin: "box"
+        type: source
         settings:
 ```
 <!-- /readmegen:source.parameters.yaml -->
@@ -102,6 +103,7 @@ pipelines:
     connectors:
       - id: example
         plugin: "box"
+        type: destination
         settings:
           # Token used to authenticate API access.
           # Type: string

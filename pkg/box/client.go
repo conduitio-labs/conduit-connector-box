@@ -80,7 +80,7 @@ func (c *HTTPClient) Upload(ctx context.Context, filename, parentID, fileID stri
 		return nil, fmt.Errorf("error closing multipart writer: %w", err)
 	}
 
-	headers := map[string]string{"Content-Type": writer.FormDataContentType()}
+	headers := map[string]string{"Content-Type": writer.FormDataContentType()} //nolint:goconst // pre-existing; flagged since golangci-lint v2.16
 	resp, err := c.makeRequest(ctx, http.MethodPost, url, headers, &requestBody)
 	if err != nil {
 		return nil, err
@@ -113,7 +113,7 @@ func (c *HTTPClient) Session(ctx context.Context, filename, parentID, fileID str
 		return nil, fmt.Errorf("error marshalling session request: %w", err)
 	}
 
-	headers := map[string]string{"Content-Type": "application/json"}
+	headers := map[string]string{"Content-Type": "application/json"} //nolint:goconst // pre-existing; flagged since golangci-lint v2.16
 	resp, err := c.makeRequest(ctx, http.MethodPost, url, headers, bytes.NewReader(body))
 	if err != nil {
 		return nil, err
